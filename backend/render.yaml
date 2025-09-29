@@ -1,0 +1,19 @@
+# Build and deploy backend to Render
+build:
+  os: ubuntu
+  buildCommand: |
+    cd backend
+    go mod download
+    go build -o main .
+  startCommand: |
+    cd backend
+    ./main
+
+# Environment variables
+envVars:
+  - key: PORT
+    value: 10000
+  - key: MONGODB_URI
+    value: mongodb+srv://username:password@cluster.mongodb.net/todoapp
+  - key: JWT_SECRET
+    value: your-secret-key-change-this-in-production

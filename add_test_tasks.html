@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Test Tasks</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        button { padding: 10px 20px; margin: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .status { margin: 20px 0; padding: 10px; background: #f8f9fa; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Add 100 Test Tasks</h1>
+    <p>This will add 100 test tasks to your database.</p>
+    
+    <button onclick="addTestTasks()">Add 100 Test Tasks</button>
+    <button onclick="clearAllTasks()">Clear All Tasks</button>
+    
+    <div id="status" class="status">Ready to add test tasks...</div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080/api';
+        
+        const testTasks = [
+            "Complete project documentation", "Review code changes", "Update dependencies",
+            "Fix bug in authentication", "Implement new feature", "Write unit tests",
+            "Optimize database queries", "Refactor legacy code", "Add error handling",
+            "Create user interface mockups", "Deploy to staging", "Run security audit",
+            "Update API documentation", "Fix responsive design", "Add loading states",
+            "Implement dark mode", "Optimize images", "Add accessibility features",
+            "Create backup system", "Monitor performance", "Update user guides",
+            "Fix cross-browser issues", "Add keyboard shortcuts", "Implement caching",
+            "Create admin dashboard", "Add data validation", "Fix memory leaks",
+            "Update error messages", "Add progress indicators", "Implement search",
+            "Create mobile app", "Add push notifications", "Fix timezone issues",
+            "Update dependencies", "Add logging system", "Implement rate limiting",
+            "Create API tests", "Add data encryption", "Fix session management",
+            "Update user permissions", "Add audit trail", "Implement 2FA",
+            "Create backup scripts", "Add monitoring alerts", "Fix database indexes",
+            "Update UI components", "Add form validation", "Implement pagination",
+            "Create user profiles", "Add social login", "Fix email templates",
+            "Update security policies", "Add data export", "Implement analytics",
+            "Create help system", "Add video tutorials", "Fix performance issues",
+            "Update branding", "Add multi-language", "Implement notifications",
+            "Create mobile responsive", "Add offline support", "Fix accessibility",
+            "Update user onboarding", "Add data visualization", "Implement charts",
+            "Create reporting system", "Add bulk operations", "Fix data integrity",
+            "Update user interface", "Add drag and drop", "Implement file upload",
+            "Create content management", "Add version control", "Fix synchronization",
+            "Update user experience", "Add personalization", "Implement recommendations",
+            "Create workflow system", "Add automation", "Fix integration issues",
+            "Update data models", "Add real-time updates", "Implement websockets",
+            "Create notification center", "Add email integration", "Fix calendar sync",
+            "Update user settings", "Add theme customization", "Implement plugins",
+            "Create developer tools", "Add API versioning", "Fix backward compatibility",
+            "Update documentation", "Add code examples", "Implement best practices",
+            "Create testing framework", "Add continuous integration", "Fix deployment",
+            "Update monitoring", "Add alerting system", "Implement health checks",
+            "Create backup strategy", "Add disaster recovery", "Fix scalability",
+            "Update performance", "Add load balancing", "Implement microservices",
+            "Create containerization", "Add orchestration", "Fix security vulnerabilities",
+            "Update compliance", "Add data protection", "Implement privacy controls",
+            "Create audit system", "Add compliance reporting", "Fix regulatory issues"
+        ];
+
+        async function addTestTasks() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = 'Adding test tasks...';
+            
+            let successCount = 0;
+            let errorCount = 0;
+            
+            for (let i = 0; i < 100; i++) {
+                const taskTitle = testTasks[i % testTasks.length];
+                const description = `This is a test task #${i + 1} created for testing purposes`;
+                const completed = Math.random() > 0.5; // Random completion status
+                
+                try {
+                    const response = await fetch(`${API_BASE}/tasks`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            title: taskTitle,
+                            description: description,
+                            completed: completed
+                        })
+                    });
+                    
+                    if (response.ok) {
+                        successCount++;
+                        statusDiv.innerHTML = `Added ${successCount} tasks... (${i + 1}/100)`;
+                    } else {
+                        errorCount++;
+                        console.error(`Failed to add task ${i + 1}:`, await response.text());
+                    }
+                } catch (error) {
+                    errorCount++;
+                    console.error(`Error adding task ${i + 1}:`, error);
+                }
+                
+                // Small delay to avoid overwhelming the server
+                await new Promise(resolve => setTimeout(resolve, 50));
+            }
+            
+            statusDiv.innerHTML = `Done! Added ${successCount} tasks successfully. ${errorCount} errors.`;
+        }
+        
+        async function clearAllTasks() {
+            if (!confirm('Are you sure you want to delete ALL tasks? This cannot be undone!')) {
+                return;
+            }
+            
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = 'Clearing all tasks...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/tasks`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    statusDiv.innerHTML = 'All tasks cleared successfully!';
+                } else {
+                    statusDiv.innerHTML = 'Error clearing tasks. Check console for details.';
+                }
+            } catch (error) {
+                statusDiv.innerHTML = 'Error clearing tasks. Check console for details.';
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

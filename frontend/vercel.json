@@ -1,0 +1,9 @@
+# Build and deploy frontend to Vercel
+buildCommand: npm run build
+devCommand: npm run dev
+installCommand: npm install
+outputDirectory: .next
+
+# Environment variables
+env:
+  NEXT_PUBLIC_API_URL: https://your-backend-url.onrender.com
