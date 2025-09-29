@@ -2,6 +2,8 @@
 
 <div align="center">
 
+![Todo App Screenshot](./docs/screenshot.png)
+
 ![Todo App Logo](https://img.shields.io/badge/Todo-App-blue?style=for-the-badge&logo=react&logoColor=white)
 
 **A modern, full-stack task management application built with cutting-edge technologies**
