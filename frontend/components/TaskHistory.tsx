@@ -38,7 +38,7 @@ const TaskHistory = ({ onClose }: TaskHistoryProps) => {
   }
 
   const getUniqueDates = () => {
-    const dates = [...new Set(dailyTasks.map(task => task.date.split('T')[0]))]
+    const dates = Array.from(new Set(dailyTasks.map(task => task.date.split('T')[0])))
     return dates.sort((a, b) => new Date(b).getTime() - new Date(a).getTime())
   }
 
