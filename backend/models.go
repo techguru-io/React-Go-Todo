@@ -28,6 +28,32 @@ type Task struct {
 	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
 }
 
+type DailyTaskTemplate struct {
+	ID          primitive.ObjectID `json:"id" bson:"_id,omitempty"`
+	Title       string             `json:"title" bson:"title"`
+	Description string             `json:"description" bson:"description"`
+	Target      int                `json:"target" bson:"target"`
+	Notes       string             `json:"notes" bson:"notes"`
+	IsActive    bool               `json:"isActive" bson:"isActive"`
+	UserID      primitive.ObjectID `json:"userId" bson:"userId"`
+	CreatedAt   time.Time          `json:"createdAt" bson:"createdAt"`
+	UpdatedAt   time.Time          `json:"updatedAt" bson:"updatedAt"`
+}
+
+type DailyTask struct {
+	ID          primitive.ObjectID  `json:"id" bson:"_id,omitempty"`
+	TemplateID  *primitive.ObjectID `json:"templateId,omitempty" bson:"templateId,omitempty"`
+	Title       string              `json:"title" bson:"title"`
+	Description string              `json:"description" bson:"description"`
+	Target      int                 `json:"target" bson:"target"`
+	Completed   int                 `json:"completed" bson:"completed"`
+	Date        time.Time           `json:"date" bson:"date"`
+	Notes       string              `json:"notes" bson:"notes"`
+	UserID      primitive.ObjectID  `json:"userId" bson:"userId"`
+	CreatedAt   time.Time           `json:"createdAt" bson:"createdAt"`
+	UpdatedAt   time.Time           `json:"updatedAt" bson:"updatedAt"`
+}
+
 type LoginRequest struct {
 	Email    string `json:"email" binding:"required,email"`
 	Password string `json:"password" binding:"required"`
@@ -41,6 +67,26 @@ type RegisterRequest struct {
 type TaskRequest struct {
 	Title       string `json:"title" binding:"required"`
 	Description string `json:"description"`
+}
+
+type DailyTaskTemplateRequest struct {
+	Title       string `json:"title" binding:"required"`
+	Description string `json:"description"`
+	Target      int    `json:"target" binding:"required,min=1"`
+	Notes       string `json:"notes"`
+}
+
+type DailyTaskRequest struct {
+	Title       string `json:"title" binding:"required"`
+	Description string `json:"description"`
+	Target      int    `json:"target" binding:"required,min=1"`
+	Date        string `json:"date" binding:"required"`
+	Notes       string `json:"notes"`
+}
+
+type DailyTaskUpdateRequest struct {
+	Completed int    `json:"completed" binding:"min=0"`
+	Notes     string `json:"notes"`
 }
 
 func hashPassword(password string) (string, error) {

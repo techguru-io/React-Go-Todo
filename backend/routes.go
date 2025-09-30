@@ -36,6 +36,30 @@ func initializeRoutes(r *gin.Engine) {
 				tasks.DELETE("/:id", deleteTask)
 			}
 
+			// Daily Task Template routes
+			templates := protected.Group("/daily-task-templates")
+			{
+				templates.GET("", getDailyTaskTemplates)
+				templates.POST("", createDailyTaskTemplate)
+				templates.GET("/:id", getDailyTaskTemplate)
+				templates.PUT("/:id", updateDailyTaskTemplate)
+				templates.DELETE("/:id", deleteDailyTaskTemplate)
+				templates.POST("/:id/generate", generateDailyTasksFromTemplate)
+			}
+
+			// Daily Task routes
+			dailyTasks := protected.Group("/daily-tasks")
+			{
+				dailyTasks.GET("", getDailyTasks)
+				dailyTasks.POST("", createDailyTask)
+				dailyTasks.GET("/today", getTodayDailyTasks)
+				dailyTasks.GET("/date/:date", getDailyTasksByDate)
+				dailyTasks.GET("/history", getDailyTaskHistory)
+				dailyTasks.GET("/:id", getDailyTask)
+				dailyTasks.PUT("/:id", updateDailyTask)
+				dailyTasks.DELETE("/:id", deleteDailyTask)
+			}
+
 			// User routes
 			users := protected.Group("/users")
 			{

@@ -30,6 +30,52 @@ export interface TaskRequest {
   description: string
 }
 
+export interface DailyTaskTemplate {
+  id: string
+  title: string
+  description: string
+  target: number
+  notes: string
+  isActive: boolean
+  userId: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface DailyTask {
+  id: string
+  templateId?: string
+  title: string
+  description: string
+  target: number
+  completed: number
+  date: string
+  notes: string
+  userId: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface DailyTaskTemplateRequest {
+  title: string
+  description: string
+  target: number
+  notes: string
+}
+
+export interface DailyTaskRequest {
+  title: string
+  description: string
+  target: number
+  date: string
+  notes: string
+}
+
+export interface DailyTaskUpdateRequest {
+  completed: number
+  notes: string
+}
+
 export interface AuthResponse {
   message: string
   token: string
